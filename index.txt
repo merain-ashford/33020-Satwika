@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Student Info</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+
+    .student-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .student-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px 30px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 300px;
+    }
+
+    .student-card h2 {
+      margin-bottom: 10px;
+    }
+    .student-container.horizontal {
+      flex-direction: row;
+    }
+    .student-container.vertical {
+      flex-direction: column;
+    }
+
+    @media (max-width: 768px) {
+      .student-container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="studentContainer" class="student-container">
+    <div class="student-card">
+      <h2>Satwika Sanaka</h2>
+      <p><strong>Course:</strong> B.Tech CSE</p>
+      <p><strong>University:</strong> KLU</p>
+      <p><strong>Year:</strong> 1st Year</p>
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById("studentContainer");
+
+    function checkScreenSize() {
+      if (window.innerWidth < 768) {
+        container.classList.add("vertical");
+        container.classList.remove("horizontal");
+      } else {
+        container.classList.add("horizontal");
+        container.classList.remove("vertical");
+      }
+    }
+    checkScreenSize();
+    window.addEventListener("resize", checkScreenSize);
+  </script>
+</body>
+</html>

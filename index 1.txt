@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Landing — Your Project</title>
+  <meta name="description" content="A minimal responsive HTML template." />
+
+  <!-- Simple styling (embedded for single-file convenience) -->
+  <style>
+    :root {
+      --maxw: 1000px;
+      --gap: 1.25rem;
+      --radius: 12px;
+      --bg: #f7f8fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #f7f8fb 0%, #ffffff 100%);
+      color: #0f172a;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: var(--maxw);
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:var(--gap);
+      margin-bottom:1.5rem;
+    }
+    .brand { font-weight:700; letter-spacing: -0.02em; }
+    nav a { margin-left: .75rem; text-decoration:none; color:var(--muted); font-weight:600; }
+    .hero {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:1rem;
+      align-items:center;
+    }
+    .hero h1 { margin:0 0 .25rem 0; font-size:1.6rem; }
+    .hero p { margin:0; color:var(--muted); }
+    .features {
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap:1rem;
+      margin-top:1rem;
+    }
+    .card {
+      background: var(--bg);
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(15,23,42,0.04);
+    }
+    footer {
+      margin-top:1.5rem;
+      color:var(--muted);
+      text-align:center;
+      font-size:0.9rem;
+    }
+
+    /* Small utilities */
+    .btn {
+      display:inline-block;
+      padding:.5rem .9rem;
+      background:#0ea5a4;
+      color:white;
+      text-decoration:none;
+      border-radius:8px;
+      font-weight:600;
+    }
+
+    /* Responsive tweak */
+    @media (min-width:720px) {
+      .hero { grid-template-columns: 1fr 320px; }
+      .hero .intro { padding-right:1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">MyProject</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+        <div class="intro">
+          <h1>Simple, responsive starter HTML</h1>
+          <p>Use this single-file template to start any small project — landing page, demo, or static site. Edit the content and styles as you like.</p>
+          <p style="margin-top:.75rem;">
+            <a class="btn" href="#features">See features</a>
+          </p>
+        </div>
+
+        <aside style="padding:1rem;">
+          <div style="background:#fff;padding:1rem;border-radius:8px;border:1px solid rgba(15,23,42,0.04);">
+            <strong>Quick info</strong>
+            <p style="margin:.5rem 0 0 0;color:var(--muted);font-size:.95rem;">
+              Save as <code>index.html</code> and open in your browser.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <section id="features" class="features" style="margin-top:1rem;">
+        <div class="card">
+          <h3 style="margin:0 0 .5rem 0">Responsive</h3>
+          <p style="margin:0;color:var(--muted)">Layout adapts from mobile to desktop without external libraries.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 .5rem 0">Single-file</h3>
+          <p style="margin:0;color:var(--muted)">HTML + CSS embedded so it's easy to copy/paste or edit in Notepad.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 .5rem 0">Accessible</h3>
+          <p style="margin:0;color:var(--muted)">Semantic tags, clear contrast and mobile-friendly spacing.</p>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:1rem;">
+        <div class="card">
+          <h3>Contact</h3>
+          <p style="color:var(--muted)">This is a demo contact form (no backend). Replace the form action if you wire it up.</p>
+          <form onsubmit="alert('This demo form does not submit — replace action to enable.'); return false;">
+            <div style="margin-top:.5rem;">
+              <input placeholder="Your name" required style="width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(15,23,42,0.06)" />
+            </div>
+            <div style="margin-top:.5rem;">
+              <input type="email" placeholder="Email" required style="width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(15,23,42,0.06)" />
+            </div>
+            <div style="margin-top:.5rem;">
+              <textarea placeholder="Message" rows="3" style="width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(15,23,42,0.06)"></textarea>
+            </div>
+            <div style="margin-top:.6rem;">
+              <button class="btn" type="submit">Send</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> MyProject · Built with plain HTML
+    </footer>
+  </div>
+
+  <script>
+    // small script: update year and simple progressive enhancement
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
